@@ -26,7 +26,7 @@ All three are edible on a full hunger bar and restore no hunger or saturation.
 |---|---|
 | Player head surrounded by 8 gold ingots | Golden Head (or the Instant one, your choice) |
 | Apple with 4 gold ingots in a plus | Light Apple: a normal golden apple for half the gold |
-| Golden apple surrounded by 8 gold blocks | the vanilla Enchanted Golden Apple |
+| Apple surrounded by 8 gold blocks | the vanilla Enchanted Golden Apple |
 
 - **Optional head drops:** dying players drop their own skinned head, ready to craft. Every
   death, or PvP kills only.
@@ -39,7 +39,7 @@ All three are edible on a full hunger bar and restore no hunger or saturation.
 - **Recipe book support:** recipes are unlocked automatically and click-to-craft. Crafters
   work too.
 - **No exploits:** a Golden Head is never mistaken for a golden carrot, and a Custom Golden
-  Apple can't be turned into a Notch apple.
+  Apple is never mistaken for a plain golden apple.
 - **Reload live:** recipes are added, changed or removed with `/rgoldenheads reload`.
 
 ## Fully configurable items

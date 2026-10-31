@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.4.1
+
+### Changed
+- The default Enchanted Golden Apple recipe now takes a plain **apple** in the middle of the
+  8 gold blocks, instead of a golden apple.
+
+Existing configs keep the recipe they have. To switch, change `A: golden_apple` to `A: apple`
+under `recipes.enchanted_golden_apple` and run `/rgoldenheads reload`.
+
 ## 2.4.0
 
 ### Added

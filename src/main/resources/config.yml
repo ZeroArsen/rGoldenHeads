@@ -324,8 +324,8 @@ recipes:
       G: gold_ingot
       A: apple
 
-  # The pre-1.9 Notch apple recipe: a golden apple surrounded by 8 gold blocks. The result is
-  # the real vanilla Enchanted Golden Apple.
+  # The pre-1.9 Notch apple recipe: an apple surrounded by 8 gold blocks. The result is the
+  # real vanilla Enchanted Golden Apple.
   enchanted_golden_apple:
     enabled: true
     result: enchanted_golden_apple
@@ -336,4 +336,4 @@ recipes:
       - "BBB"
     ingredients:
       B: gold_block
-      A: golden_apple
+      A: apple

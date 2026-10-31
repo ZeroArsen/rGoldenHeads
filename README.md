@@ -51,7 +51,7 @@ right-clicking a block would place it instead of eating it.
 | `golden_head` | a player head surrounded by 8 gold ingots | Golden Head | on |
 | `instant_golden_head` | the same grid | Instant Golden Head | off |
 | `light_apple` | an apple with a gold ingot on each side (4 in a plus) | a normal golden apple | on |
-| `enchanted_golden_apple` | a golden apple surrounded by 8 gold blocks | the vanilla Enchanted Golden Apple | on |
+| `enchanted_golden_apple` | an apple surrounded by 8 gold blocks | the vanilla Enchanted Golden Apple | on |
 
 The vanilla 8-ingot golden apple recipe keeps working next to the Light Apple, unless you
 switch it off (see [Disabling vanilla recipes](#disabling-vanilla-recipes)). Recipes are
@@ -100,8 +100,8 @@ The server matches crafting by material alone, and a Golden Head is a golden car
 underneath. rGoldenHeads closes that gap for its own recipes:
 
 - an `rgoldenheads:` ingredient only accepts the real item, not the plain material;
-- a plain-material ingredient never accepts one of your items. A Custom Golden Apple can't
-  be turned into an Enchanted Golden Apple.
+- a plain-material ingredient never accepts one of your items. A recipe asking for a
+  `golden_apple` won't take a Custom Golden Apple.
 
 Grids that collide (with each other or with a vanilla recipe) are reported in the console at
 load. A recipe with a `permission` can't be crafted in a crafter, which has no player to
@@ -386,7 +386,8 @@ The smoke tests can't see the client or eat anything. Before a release, on at le
 5. The two heads have separate cooldowns, so eating one doesn't block the other.
 6. `/rgoldenheads give <you> golden_head 100` fills your inventory and handles the overflow.
 7. Every default recipe crafts by hand, by shift-click and from the recipe book.
-8. A Custom Golden Apple in the Enchanted Golden Apple grid gives no result.
+8. An apple surrounded by 8 gold blocks gives an Enchanted Golden Apple; a golden apple in
+   the middle gives nothing.
 9. A recipe `permission` hides the result from players without it.
 10. With `drop-on-death: true`, `/kill` drops your skinned head, also with `keepInventory`;
     `only-player-kills: true` stops that.

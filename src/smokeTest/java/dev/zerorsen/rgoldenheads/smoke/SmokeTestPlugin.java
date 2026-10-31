@@ -244,7 +244,8 @@ public final class SmokeTestPlugin extends JavaPlugin implements Listener {
 
         expectCrafts(grid(LEGEND, "GGG", "GHG", "GGG"), "rgoldenheads:golden_head");
         expectCrafts(grid(LEGEND, " G ", "GAG", " G "), "rgoldenheads:light_apple");
-        expectCrafts(grid(LEGEND, "BBB", "BPB", "BBB"), "rgoldenheads:enchanted_golden_apple");
+        expectCrafts(grid(LEGEND, "BBB", "BAB", "BBB"), "rgoldenheads:enchanted_golden_apple");
+        expectCrafts(grid(LEGEND, "BBB", "BPB", "BBB"), "null");
         expectCrafts(grid(LEGEND, "GGG", "GAG", "GGG"), "minecraft:golden_apple");
 
         ConsumableRegistry registry = plugin.registry();
@@ -259,14 +260,6 @@ public final class SmokeTestPlugin extends JavaPlugin implements Listener {
         ItemStack enchantedResult = enchanted == null ? null : enchanted.buildResult(registry);
         expect(enchantedResult != null && enchantedResult.isSimilar(ItemStack.of(Material.ENCHANTED_GOLDEN_APPLE)),
                 "enchanted_golden_apple makes the vanilla item");
-
-        if (enchanted != null) {
-            ItemStack[] plain = grid(LEGEND, "BBB", "BPB", "BBB");
-            expect(RecipeManager.allows(enchanted, plain), "guard: plain golden apple accepted");
-            ItemStack[] custom = grid(LEGEND, "BBB", "BPB", "BBB");
-            custom[4] = ItemBuilder.build(registry.byId("custom_golden_apple"));
-            expect(!RecipeManager.allows(enchanted, custom), "guard: Custom Golden Apple rejected as a plain golden apple");
-        }
     }
 
     private void checkPlayerHead() {
@@ -358,6 +351,8 @@ public final class SmokeTestPlugin extends JavaPlugin implements Listener {
                     "ingredients", Map.of("X", "stick")));
             yaml.set("recipes.uses_head", Map.of("result", "rgoldenheads:custom_golden_apple", "shapeless", true,
                     "ingredients", List.of("rgoldenheads:golden_head", "stick")));
+            yaml.set("recipes.plain_gapple", Map.of("result", "apple", "shapeless", true,
+                    "ingredients", List.of("golden_apple", "feather")));
             yaml.set("items.stack16", Map.of("command", "stack16", "material", "GOLDEN_APPLE",
                     "max-stack-size", 16, "amount", 20));
             yaml.set("items.stack_too_big", Map.of("command", "stacktoobig", "material", "GOLDEN_APPLE",
@@ -409,7 +404,8 @@ public final class SmokeTestPlugin extends JavaPlugin implements Listener {
             Files.write(config, original);
         }
         expect(plugin.reloadAll() && plugin.registry().ids().equals(DEFAULT_IDS), "restored config reloads cleanly");
-        expect(recipeIds(plugin).equals(DEFAULT_RECIPES) && getServer().getRecipe(key("uses_head")) == null,
+        expect(recipeIds(plugin).equals(DEFAULT_RECIPES) && getServer().getRecipe(key("uses_head")) == null
+                        && getServer().getRecipe(key("plain_gapple")) == null,
                 "restored config leaves exactly the default recipes: " + recipeIds(plugin));
         expectCrafts(goldenAppleGrid(), "minecraft:golden_apple");
     }
@@ -436,6 +432,17 @@ public final class SmokeTestPlugin extends JavaPlugin implements Listener {
             expectCrafts(real, "rgoldenheads:uses_head");
             expect(RecipeManager.allows(usesHead, real), "guard: real Golden Head accepted as rgoldenheads:golden_head");
             expect(!RecipeManager.allows(usesHead, fake), "guard: plain golden carrot rejected as rgoldenheads:golden_head");
+        }
+
+        RecipeSpec plainGapple = plugin.recipes().byKey(key("plain_gapple"));
+        expect(plainGapple != null, "plain golden apple recipe registered");
+        if (plainGapple != null) {
+            ItemStack feather = ItemStack.of(Material.FEATHER);
+            ItemStack customApple = ItemBuilder.build(plugin.registry().byId("custom_golden_apple"));
+            ItemStack[] plain = {ItemStack.of(Material.GOLDEN_APPLE), feather, null, null, null, null, null, null, null};
+            ItemStack[] custom = {customApple, feather, null, null, null, null, null, null, null};
+            expect(RecipeManager.allows(plainGapple, plain), "guard: plain golden apple accepted");
+            expect(!RecipeManager.allows(plainGapple, custom), "guard: Custom Golden Apple rejected as a plain golden apple");
         }
     }
 

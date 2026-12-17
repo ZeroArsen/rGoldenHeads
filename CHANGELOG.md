@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.4.2
+
+### Added
+- **Minecraft 26.4 support.** The same jar now runs on Paper 1.21.4 – 26.4, checked on a real
+  26.4 server by the smoke tests. Folia is now also tested on 26.3, its newest version.
+
+No changes to the plugin itself; existing configs work as they are.
+
 ## 2.4.1
 
 ### Changed

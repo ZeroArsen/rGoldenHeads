@@ -8,7 +8,7 @@ inventory slot for burst regeneration and absorption, cheap Light Apples, and th
 crafting recipes, all in one plugin. Every value is a config entry, so you can match your
 server's ruleset instead of the numbers someone else hardcoded.
 
-**One jar for Paper 1.21.4 – 26.3, Folia included.**
+**One jar for Paper 1.21.4 – 26.4, Folia included.**
 
 ## What you get
 
@@ -78,7 +78,7 @@ hand items out. Grant `rgoldenheads.give` to allow every item for self-use, or
 
 ## Requirements
 
-- **Paper 1.21.4 – 26.3** (or a fork such as Purpur), or **Folia**
+- **Paper 1.21.4 – 26.4** (or a fork such as Purpur), or **Folia**
 - The Java version your server already needs: 21 for 1.21.x, 25 for 26.x
 - No dependencies, nothing shaded. Drop the jar in `plugins/` and start.
 

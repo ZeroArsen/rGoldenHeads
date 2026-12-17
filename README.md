@@ -1,6 +1,6 @@
 # rGoldenHeads
 
-The UHC healing kit for Paper and Folia **1.21.4 – 26.3**: Golden Heads, Light Apples,
+The UHC healing kit for Paper and Folia **1.21.4 – 26.4**: Golden Heads, Light Apples,
 UHC-style crafting, player head drops and head poles, compatible with MCPvP and ShieldlessUHC.
 
 Every item and every recipe is a config entry. You choose an item's material, skin, name,
@@ -18,8 +18,8 @@ One jar runs on every version below. Every one of them is booted and checked by 
 
 | Server | Versions |
 |---|---|
-| Paper (and forks such as Purpur) | 1.21.4, 1.21.5, 1.21.6, 1.21.7, 1.21.8, 1.21.9, 1.21.10, 1.21.11, 26.1.1, 26.1.2, 26.2, 26.3 |
-| Folia | tested on 1.21.4, 1.21.11 and 26.2 |
+| Paper (and forks such as Purpur) | 1.21.4, 1.21.5, 1.21.6, 1.21.7, 1.21.8, 1.21.9, 1.21.10, 1.21.11, 26.1.1, 26.1.2, 26.2, 26.3, 26.4 |
+| Folia | tested on 1.21.4, 1.21.11 and 26.3 |
 
 Use whatever Java your server version needs: 21 for 1.21.x, 25 for 26.x. The plugin
 itself is built for Java 21 and runs on both. There's no 26.1 entry because Paper never

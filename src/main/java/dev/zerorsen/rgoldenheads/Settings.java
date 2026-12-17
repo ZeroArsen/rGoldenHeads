@@ -12,6 +12,7 @@ public final class Settings {
 
     private static final int EXPECTED_CONFIG_VERSION = 2;
     private static final Material DEFAULT_POLE = Material.NETHER_BRICK_FENCE;
+    public static final String DEFAULT_COOLDOWN_FORMAT = "<icon> <yellow><seconds>s";
 
     private final JavaPlugin plugin;
 
@@ -23,6 +24,8 @@ public final class Settings {
     private volatile boolean unlockRecipes = true;
     private volatile boolean headPole = false;
     private volatile Material poleMaterial = DEFAULT_POLE;
+    private volatile boolean cooldownActionBar = false;
+    private volatile String cooldownActionBarFormat = DEFAULT_COOLDOWN_FORMAT;
 
     public Settings(JavaPlugin plugin) {
         this.plugin = plugin;
@@ -50,6 +53,8 @@ public final class Settings {
         this.unlockRecipes = config.getBoolean("recipe-book.unlock-on-join", true);
         this.headPole = config.getBoolean("player-heads.head-pole.enabled", false);
         this.poleMaterial = poleMaterial(config.getString("player-heads.head-pole.pole"));
+        this.cooldownActionBar = config.getBoolean("cooldown-action-bar.enabled", false);
+        this.cooldownActionBarFormat = config.getString("cooldown-action-bar.format", DEFAULT_COOLDOWN_FORMAT);
     }
 
     private Material poleMaterial(String raw) {
@@ -95,5 +100,13 @@ public final class Settings {
 
     public Material poleMaterial() {
         return poleMaterial;
+    }
+
+    public boolean cooldownActionBar() {
+        return cooldownActionBar;
+    }
+
+    public String cooldownActionBarFormat() {
+        return cooldownActionBarFormat;
     }
 }

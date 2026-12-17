@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.5.0
+
+### Added
+- **`cooldown-action-bar`**: after eating an item with a cooldown, the time left counts down
+  on the action bar (`10s`, `9s`, ... `1s`) next to a small picture of the item. Off by
+  default; the line is configurable with `<icon>`, `<item>` and `<seconds>`. The picture needs
+  Minecraft 1.21.9 or newer; older servers show just the countdown.
+
 ## 2.4.2
 
 ### Added

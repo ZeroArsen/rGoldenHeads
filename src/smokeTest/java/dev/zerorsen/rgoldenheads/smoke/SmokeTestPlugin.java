@@ -3,6 +3,7 @@ package dev.zerorsen.rgoldenheads.smoke;
 import com.destroystokyo.paper.profile.PlayerProfile;
 import dev.zerorsen.rgoldenheads.ConsumableRegistry;
 import dev.zerorsen.rgoldenheads.ConsumableSpec;
+import dev.zerorsen.rgoldenheads.CooldownActionBar;
 import dev.zerorsen.rgoldenheads.HeadPole;
 import dev.zerorsen.rgoldenheads.ItemBuilder;
 import dev.zerorsen.rgoldenheads.ItemGiver;
@@ -33,6 +34,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.bukkit.event.server.ServerLoadEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.permissions.Permission;
@@ -47,6 +49,7 @@ import java.io.StringWriter;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -137,6 +140,7 @@ public final class SmokeTestPlugin extends JavaPlugin implements Listener {
         checkCommands();
         checkRecipes(plugin);
         checkPlayerHead();
+        checkCooldownActionBar(registry);
         checkValidation(plugin);
     }
 
@@ -268,6 +272,42 @@ public final class SmokeTestPlugin extends JavaPlugin implements Listener {
         ResolvableProfile profile = head.getData(DataComponentTypes.PROFILE);
         expect(head.getType() == Material.PLAYER_HEAD && profile != null && "Steve".equals(profile.name()),
                 "dropped head carries the player's profile");
+    }
+
+    private void checkCooldownActionBar(ConsumableRegistry registry) {
+        expect(CooldownActionBar.secondsLeft(200) == 10 && CooldownActionBar.secondsLeft(181) == 10
+                        && CooldownActionBar.secondsLeft(180) == 9 && CooldownActionBar.secondsLeft(1) == 1
+                        && CooldownActionBar.secondsLeft(0) == 0,
+                "cooldown action bar: seconds round up (10s first, 1s last)");
+        expect(Arrays.stream(PlayerItemConsumeEvent.getHandlerList().getRegisteredListeners())
+                        .anyMatch(l -> l.getListener() instanceof CooldownActionBar),
+                "cooldown action bar: consume listener registered");
+
+        // Pictures in text (object components) arrived with Minecraft 1.21.9
+        boolean objects;
+        try {
+            Class.forName("net.kyori.adventure.text.ObjectComponent");
+            objects = true;
+        } catch (ClassNotFoundException e) {
+            objects = false;
+        }
+        Component head = CooldownActionBar.icon(registry.byId("golden_head"));
+        Component apple = CooldownActionBar.icon(registry.byId("custom_golden_apple"));
+        if (objects) {
+            expect(head.getClass().getSimpleName().contains("Object") && head.toString().contains("textures"),
+                    "cooldown action bar: Golden Head icon is its head skin");
+            expect(apple.getClass().getSimpleName().contains("Object") && apple.toString().contains("item/golden_apple"),
+                    "cooldown action bar: Custom Golden Apple icon is the golden apple sprite");
+        } else {
+            expect(Component.empty().equals(head) && Component.empty().equals(apple),
+                    "cooldown action bar: no icon before 1.21.9");
+        }
+
+        Component name = registry.byId("golden_head").displayName();
+        String line = PlainTextComponentSerializer.plainText().serialize(CooldownActionBar.render("<icon> <yellow><seconds>s", head, name, 9));
+        expect(objects ? line.endsWith(" 9s") && line.length() > 3 : line.equals("9s"), "cooldown action bar: default format renders, got '" + line + "'");
+        String legacy = PlainTextComponentSerializer.plainText().serialize(CooldownActionBar.render("<icon> &e<item> &6<seconds>s", head, name, 3));
+        expect(legacy.equals("Golden Head (❤❤❤❤❤❤) 3s"), "cooldown action bar: legacy format renders, got '" + legacy + "'");
     }
 
     private void checkHeadPole(World world) {

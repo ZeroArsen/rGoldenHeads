@@ -58,6 +58,7 @@ public final class RGoldenHeadsPlugin extends JavaPlugin {
         PluginManager pluginManager = getServer().getPluginManager();
         pluginManager.registerEvents(recipes, this);
         pluginManager.registerEvents(new PlayerHeadDrops(settings), this);
+        pluginManager.registerEvents(new CooldownActionBar(this, registry, settings), this);
 
         if (settings.updateChecker()) {
             UpdateChecker updateChecker = new UpdateChecker(this, settings, messages);

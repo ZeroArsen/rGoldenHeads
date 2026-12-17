@@ -139,6 +139,22 @@ few blocks above the death spot (e.g. the player died inside a wall), or the spo
 the world, the head drops as an item instead. Region protection isn't checked: like every UHC
 plugin, it places the pole where the player died.
 
+## Cooldown on the action bar
+
+```yaml
+cooldown-action-bar:
+  enabled: false
+  format: "<icon> <yellow><seconds>s"
+```
+
+With this on, eating an item that has a `cooldown-seconds` counts the cooldown down on the
+player's action bar: `10s`, `9s`, ... `1s`, then clears. `<icon>` is a small picture of the item
+(its head skin, or its item texture), `<item>` its display name and `<seconds>` the time left.
+
+The countdown follows the real cooldown, so items sharing a `cooldown-group` and cooldowns
+reset by death or another plugin show correctly. Pictures in text need Minecraft 1.21.9 or
+newer and a MiniMessage format; otherwise `<icon>` is simply left out.
+
 ## Head skins
 
 Heads pick a skin by name. Two are built in:
@@ -191,6 +207,8 @@ as soon as it contains an `&` colour code; otherwise it is parsed as MiniMessage
 | `player-heads.head-pole.pole` | `nether_brick_fence` | The block the head sits on. |
 | `disabled-vanilla-recipes` | none | Vanilla recipe ids to switch off, e.g. `golden_apple`. |
 | `recipe-book.unlock-on-join` | `true` | Shows the recipes a player may craft in their recipe book. |
+| `cooldown-action-bar.enabled` | `false` | Count item cooldowns down on the action bar. See [Cooldown on the action bar](#cooldown-on-the-action-bar). |
+| `cooldown-action-bar.format` | `<icon> <yellow><seconds>s` | The countdown line: `<icon>`, `<item>`, `<seconds>`. |
 | `recipes.*` | four recipes | See [Crafting](#crafting). |
 
 **Upgrading from 2.1 or older?** Your config has no `player-heads`, `recipe-book` or
@@ -396,7 +414,8 @@ The smoke tests can't see the client or eat anything. Before a release, on at le
 13. With `head-pole` on, `/kill` builds a pole; breaking the head gives your skinned head, and
     dying in a 1-block gap or in water behaves sensibly.
 14. `disabled-vanilla-recipes: [golden_apple]` plus a reload stops the 8-ingot craft while the
-    Light Apple still works; removing it and reloading brings it back.
+. With `cooldown-action-bar.enabled: true`, eating a Golden Head shows its skin and `10s`
+    counting down to `1s` on the action bar, then clears; on 1.21.8 or older only the number shows.
 
 ## Credits
 

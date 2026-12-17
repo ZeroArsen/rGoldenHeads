@@ -40,6 +40,8 @@ All three are edible on a full hunger bar and restore no hunger or saturation.
   work too.
 - **No exploits:** a Golden Head is never mistaken for a golden carrot, and a Custom Golden
   Apple is never mistaken for a plain golden apple.
+- **Cooldown countdown:** optionally show an item's cooldown on the action bar, counting down
+  from 10s next to a picture of the item.
 - **Reload live:** recipes are added, changed or removed with `/rgoldenheads reload`.
 
 ## Fully configurable items

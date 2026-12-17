@@ -61,6 +61,16 @@ recipe-book:
 disabled-vanilla-recipes:
 #  - golden_apple
 
+# After eating an item that has a cooldown-seconds, count the cooldown down on the player's
+# action bar: 10s, 9s, ... 1s. Off by default.
+#   <icon>     the item's picture: its head skin, or its item texture. Pictures in text need
+#              Minecraft 1.21.9 or newer; on older servers <icon> shows nothing. It only works
+#              in MiniMessage formats, not legacy & ones
+#   <item>     the item's display-name
+#   <seconds>  seconds left
+cooldown-action-bar:
+  enabled: false
+  format: "<icon> <yellow><seconds>s"
 
 # ---------------------------------------------------------------------------
 # Messages
